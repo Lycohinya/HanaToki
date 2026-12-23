@@ -1,12 +1,27 @@
-name: Build
+name: Wrapper Check
 
 on:
   push:
     branches: [main]
-    tags: ['v*']
+    paths:
+      - '**/gradle-wrapper.jar'
+      - '**/gradle-wrapper.properties'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - '.github/workflows/**'
   pull_request:
     branches: [main]
+    paths:
+      - '**/gradle-wrapper.jar'
+      - '**/gradle-wrapper.properties'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - '.github/workflows/**'
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 # 這個 repo 是 composite build 成員:settings.gradle.kts 有 includeBuild("../LycoLib"),
 # 指向本機 workspace 底下的兄弟 repo 原始碼。兄弟 repo(LycoLib)是 private,
